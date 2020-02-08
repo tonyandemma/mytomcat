@@ -159,7 +159,7 @@ public final class Bootstrap {
 
     private ClassLoader createClassLoader(String name, ClassLoader parent)
         throws Exception {
-
+// value = s"${catalina.base}/lib","${catalina.base}/lib/*.jar","${catalina.home}/lib","${catalina.home}/lib/*.jar""${catalina.base}/lib","${catalina.base}/lib/*.jar","${catalina.home}/lib","${catalina.home}/lib/*.jar"
         String value = CatalinaProperties.getProperty(name + ".loader");
         if ((value == null) || (value.equals("")))
             return parent;
@@ -249,6 +249,7 @@ public final class Bootstrap {
      */
     public void init() throws Exception {
 
+        // 初始化commonLoader、catalinaLoader、shareLoader(均为URLClassLoader子类)
         initClassLoaders();
 
         Thread.currentThread().setContextClassLoader(catalinaLoader);
@@ -437,6 +438,7 @@ public final class Bootstrap {
 
         synchronized (daemonLock) {
             if (daemon == null) {
+                // 初始化daemon，指向实例化的BootStrap对象
                 // Don't set daemon until init() has completed
                 Bootstrap bootstrap = new Bootstrap();
                 try {
