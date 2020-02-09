@@ -245,7 +245,7 @@ public final class Bootstrap {
 
 
     /**
-     * Initialize daemon.
+     * Initialize daemon.初始化类加载器和Catalina类
      * @throws Exception Fatal initialization error
      */
     public void init() throws Exception {
@@ -260,6 +260,7 @@ public final class Bootstrap {
         // Load our startup class and call its process() method
         if (log.isDebugEnabled())
             log.debug("Loading startup class");
+        // 加载并实例化Catalina类
         Class<?> startupClass = catalinaLoader.loadClass("org.apache.catalina.startup.Catalina");
         Object startupInstance = startupClass.getConstructor().newInstance();
 
@@ -273,6 +274,7 @@ public final class Bootstrap {
         paramValues[0] = sharedLoader;
         Method method =
             startupInstance.getClass().getMethod(methodName, paramTypes);
+        // 通过反射调用Catalina类的setParentClassLoader方法
         method.invoke(startupInstance, paramValues);
 
         catalinaDaemon = startupInstance;
@@ -302,6 +304,7 @@ public final class Bootstrap {
         if (log.isDebugEnabled()) {
             log.debug("Calling startup class " + method);
         }
+        // 反射调用Catalina类的load方法
         method.invoke(catalinaDaemon, param);
     }
 
@@ -342,6 +345,7 @@ public final class Bootstrap {
         }
 
         Method method = catalinaDaemon.getClass().getMethod("start", (Class [])null);
+        // 反射调用Catalina类的start方法
         method.invoke(catalinaDaemon, (Object [])null);
     }
 

@@ -609,6 +609,7 @@ public class Catalina {
             try {
                 inputSource.setByteStream(inputStream);
                 digester.push(this);
+                // 方法执行完成后server=StandardServer
                 digester.parse(inputSource);
             } catch (SAXParseException spe) {
                 log.warn("Catalina.start using " + getConfigFile() + ": " +
@@ -628,6 +629,7 @@ public class Catalina {
             }
         }
 
+        // Server is StandardServer
         getServer().setCatalina(this);
         getServer().setCatalinaHome(Bootstrap.getCatalinaHomeFile());
         getServer().setCatalinaBase(Bootstrap.getCatalinaBaseFile());
@@ -637,7 +639,9 @@ public class Catalina {
 
         // Start the new server
         try {
+            log.info("++++++++++开始初始化StandardServer++++++++++");
             getServer().init();
+            log.info("++++++++++完成初始化StandardServer++++++++++");
         } catch (LifecycleException e) {
             if (Boolean.getBoolean("org.apache.catalina.startup.EXIT_ON_INIT_FAILURE")) {
                 throw new java.lang.Error(e);
@@ -686,7 +690,9 @@ public class Catalina {
 
         // Start the new server
         try {
+            log.info("++++++++++启动StandardServer++++++++++");
             getServer().start();
+            log.info("++++++++++完成启动StandardServer++++++++++");
         } catch (LifecycleException e) {
             log.fatal(sm.getString("catalina.serverStartFail"), e);
             try {
