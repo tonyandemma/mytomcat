@@ -129,6 +129,7 @@ public final class Bootstrap {
 
     /**
      * Daemon reference.
+     * @see org.apache.catalina.startup.Catalina
      */
     private Object catalinaDaemon = null;
 
@@ -159,7 +160,7 @@ public final class Bootstrap {
 
     private ClassLoader createClassLoader(String name, ClassLoader parent)
         throws Exception {
-// value = s"${catalina.base}/lib","${catalina.base}/lib/*.jar","${catalina.home}/lib","${catalina.home}/lib/*.jar""${catalina.base}/lib","${catalina.base}/lib/*.jar","${catalina.home}/lib","${catalina.home}/lib/*.jar"
+        // value值是catalina.properties文件中的common.loader
         String value = CatalinaProperties.getProperty(name + ".loader");
         if ((value == null) || (value.equals("")))
             return parent;
@@ -442,6 +443,7 @@ public final class Bootstrap {
                 // Don't set daemon until init() has completed
                 Bootstrap bootstrap = new Bootstrap();
                 try {
+                    // 初始化commonLoader、catalinaLoader、shareLoader
                     bootstrap.init();
                 } catch (Throwable t) {
                     handleThrowable(t);

@@ -550,6 +550,7 @@ public class Catalina {
         File file = null;
         try {
             try {
+                // server.xml
                 file = configFile();
                 inputStream = new FileInputStream(file);
                 inputSource = new InputSource(file.toURI().toURL().toString());

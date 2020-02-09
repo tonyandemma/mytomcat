@@ -1,0 +1,54 @@
+@startuml
+hide footbox
+title tomcat启动过程
+actor User #Blue
+User -> Bootstrap: main
+activate Bootstrap
+Bootstrap -> Bootstrap: init()
+Bootstrap -> Catalina: load()
+activate Catalina
+Catalina -> Server: init()
+deactivate Catalina
+activate Server
+Server -> Service: init()
+deactivate Server
+activate Service
+Service -> Engine: init()
+activate Engine
+deactivate Engine
+Service -> Executor: init()
+activate Executor
+deactivate Executor
+Service -> MapperListener: init()
+activate MapperListener
+deactivate MapperListener
+Service -> Connector: init()
+deactivate Service
+activate Connector
+Connector -> ProtocolHandler: init()
+deactivate Connector
+activate ProtocolHandler
+ProtocolHandler -> AbstractEndpoint: init()
+deactivate ProtocolHandler
+Bootstrap -> Catalina: start()
+deactivate Bootstrap
+activate Catalina
+Catalina -> Server: start()
+deactivate Catalina
+activate Server
+Server -> Service: start()
+deactivate Server
+activate Service
+Service -> Engine: start()
+Service -> Executor: start()
+Service -> MapperListener: start()
+Service -> Connector: start()
+deactivate Service
+activate Connector
+Connector -> ProtocolHandler: start()
+deactivate Connector
+activate ProtocolHandler
+ProtocolHandler -> AbstractEndpoint: start()
+deactivate ProtocolHandler
+
+@enduml
