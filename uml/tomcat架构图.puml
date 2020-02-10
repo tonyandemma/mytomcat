@@ -21,7 +21,6 @@ LifecycleMBeanBase <|-- StandardService: Extension
 StandardServer "1" *-- "many" StandardService : contains
 
 interface Engine
-interface Connector
 interface Executor
 StandardService "1" *-- "many" Connector: contains
 StandardService *-- Engine
@@ -30,5 +29,6 @@ StandardService *-- MapperListener
 LifecycleMBeanBase <|-- MapperListener
 ContainerListener <|.. MapperListener
 LifecycleListener <|.. MapperListener
+LifecycleMBeanBase <|-- Connector
 
 @enduml
