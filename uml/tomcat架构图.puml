@@ -1,4 +1,34 @@
 @startuml
 title tomcat架构图
+interface Server
+interface Lifecycle
+abstract class LifecycleMBeanBase
+abstract class LifecycleBase
+
+Catalina -- Server: start >
+Bootstrap -- Catalina: start >
+
+Lifecycle <|-- Server: Extension
+Server <|.. StandardServer: Realization
+LifecycleMBeanBase <|-- StandardServer: Extension
+LifecycleBase <|-- LifecycleMBeanBase: Extension
+Lifecycle <|.. LifecycleBase:Realization
+
+interface Service
+Lifecycle <|-- Service: Extension
+Service <|.. StandardService: Realization
+LifecycleMBeanBase <|-- StandardService: Extension
+StandardServer "1" *-- "many" StandardService : contains
+
+interface Engine
+interface Connector
+interface Executor
+StandardService "1" *-- "many" Connector: contains
+StandardService *-- Engine
+StandardService "1" *-- "many" Executor
+StandardService *-- MapperListener
+LifecycleMBeanBase <|-- MapperListener
+ContainerListener <|.. MapperListener
+LifecycleListener <|.. MapperListener
 
 @enduml

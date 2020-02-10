@@ -1,7 +1,24 @@
 @startuml
-Alice -> Bob: Authentication Request
-Bob --> Alice: Authentication Response
-
-Alice -> Bob: Another authentication Request
-Alice <-- Bob: another authentication Response
+hide footbox
+title tomcat启动和web加载过程
+StandardEngine -> ContainerBase: startInternal()
+activate ContainerBase
+ContainerBase -> ContainerBase: getLogger()
+ContainerBase -> ContainerBase: Cluster
+ContainerBase -> ContainerBase: getRealmInternal()
+ContainerBase -> ContainerBase: findChildren()
+ContainerBase -> StandardHost: startChild
+deactivate ContainerBase
+activate StandardHost
+StandardHost --> ContainerBase: startInternal()
+deactivate StandardHost
+activate ContainerBase
+ContainerBase -> StandardContext: startChild()
+deactivate ContainerBase
+activate StandardContext
+StandardContext --> ContainerBase: startInternal()
+deactivate StandardContext
+activate ContainerBase
+ContainerBase -> StandardWrapper: startChild()
+deactivate ContainerBase
 @enduml

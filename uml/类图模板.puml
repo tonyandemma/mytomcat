@@ -8,13 +8,20 @@ package com.plantuml {
     Class02 *-- Class03:contains
     Class03 o-- Class04:aggregation
     Class04 --|> Interface:inherit
-
     Class01 : fun()
     Class01 : String getString()
     Class01 : void setString(String str)
 }
 
-
+Call <|-- AudioCall : generalization
+Call <|-- VideoCall : generalization泛化
+Call <.. CallImpl : Realization依赖
+Call <|.. CallImpl : Realization实现
+Customer <--> Product : Association 关联
+Customer "1"-->"1" Address : has
+Node "1"-->"1" Node : contains
+Company o-- Employee : Aggregation聚合
+Company *-- Department : Composition组合
 class Dummy {
  -field1
  #field2
