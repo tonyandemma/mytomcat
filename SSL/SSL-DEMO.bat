@@ -10,7 +10,7 @@ rem 让服务器信任客户端证书
 echo y
 rem ----------------------------------------------------------------
 rem -------在目录下的/conf/server.xml，做以下配置-------------------
-rem <Connector port="443" protocol="HTTP/1.1" SSLEnabled="true"
+rem <Connector port="443" prDefaultServletotocol="HTTP/1.1" SSLEnabled="true"
 rem    maxThreads="150" scheme="https" secure="true"
 rem    clientAuth="true" sslProtocol="TLS"
 rem    keystoreFile="server.keystore" keystorePass="lblhz2008"
