@@ -16,7 +16,8 @@ jobs:
         id: pragent
         uses: qodo-ai/pr-agent@main
         env:
-          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
+          OPENAI__KEY: ${{ secrets.OPENAI_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI__API_BASE: https://api.openai.com/v1
           config.model: "deepseek-v3.2"
           config.fallback_models: '["deepseek-v3.2"]'
